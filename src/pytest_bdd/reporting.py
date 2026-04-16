@@ -83,14 +83,7 @@ class StepReport:
 
         :return: Serialized step execution report.
         """
-        return {
-            "name": self.step.name,
-            "type": self.step.type,
-            "keyword": self.step.keyword,
-            "line_number": self.step.line_number,
-            "failed": self.failed,
-            "duration": self.duration,
-        }
+        pass
 
     def finalize(self, failed: bool) -> None:
         """Stop collecting information and finalize the report.
@@ -107,10 +100,7 @@ class StepReport:
         :return: Step execution duration.
         :rtype: float
         """
-        if self.stopped is None:
-            return 0
-
-        return self.stopped - self.started
+        pass
 
 
 class ScenarioReport:
@@ -131,7 +121,7 @@ class ScenarioReport:
         :return: Last or current step report.
         :rtype: pytest_bdd.reporting.StepReport
         """
-        return self.step_reports[-1]
+        pass
 
     def add_step_report(self, step_report: StepReport) -> None:
         """Add new step report.
@@ -146,38 +136,7 @@ class ScenarioReport:
 
         :return: Serialized report.
         """
-        scenario = self.scenario
-        feature = scenario.feature
-
-        serialized: ScenarioReportDict = {
-            "steps": [step_report.serialize() for step_report in self.step_reports],
-            "keyword": scenario.keyword,
-            "name": scenario.name,
-            "line_number": scenario.line_number,
-            "tags": sorted(scenario.tags),
-            "description": scenario.description,
-            "feature": {
-                "keyword": feature.keyword,
-                "name": feature.name,
-                "filename": feature.filename,
-                "rel_filename": feature.rel_filename,
-                "language": feature.language,
-                "line_number": feature.line_number,
-                "description": feature.description,
-                "tags": sorted(feature.tags),
-            },
-        }
-
-        if scenario.rule:
-            rule_dict: RuleDict = {
-                "keyword": scenario.rule.keyword,
-                "name": scenario.rule.name,
-                "description": scenario.rule.description,
-                "tags": sorted(scenario.rule.tags),
-            }
-            serialized["rule"] = rule_dict
-
-        return serialized
+        pass
 
     def fail(self) -> None:
         """Stop collecting information and finalize the report as failed."""
@@ -199,12 +158,7 @@ class ReportContext:
 
 def runtest_makereport(item: Item, call: CallInfo, rep: TestReport) -> None:
     """Store item in the report object."""
-    try:
-        scenario_report: ScenarioReport = scenario_reports_registry[item]
-    except KeyError:
-        return
-
-    test_report_context_registry[rep] = ReportContext(scenario=scenario_report.serialize(), name=item.name)
+    pass
 
 
 def before_scenario(request: FixtureRequest, feature: Feature, scenario: Scenario) -> None:

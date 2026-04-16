@@ -59,10 +59,7 @@ _DUMP_END = "<<<_pytest_bdd_"
 
 def dump_obj(*objects: object) -> None:
     """Dump objects to stdout so that they can be inspected by the test suite."""
-    for obj in objects:
-        dump = pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL)
-        encoded = base64.b64encode(dump).decode("ascii")
-        print(f"{_DUMP_START}{encoded}{_DUMP_END}")
+    pass
 
 
 def collect_dumped_objects(result: RunResult) -> list:

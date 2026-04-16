@@ -294,42 +294,7 @@ def _get_scenario_decorator(
     # It will error with a "fixture 'fn' not found" message instead.
     # We can avoid this hack by using a pytest hook and check for misuse instead.
     def decorator(*args: Callable[..., T]) -> Callable[[FixtureRequest, dict[str, str]], T]:
-        if not args:
-            raise exceptions.ScenarioIsDecoratorOnly(
-                "scenario function can only be used as a decorator. Refer to the documentation."
-            )
-        [fn] = args
-        func_args = get_required_args(fn)
-
-        def scenario_wrapper(request: FixtureRequest, _pytest_bdd_example: dict[str, str]) -> T:
-            __tracebackhide__ = True
-            scenario = templated_scenario.render(_pytest_bdd_example)
-            _execute_scenario(feature, scenario, request)
-            fixture_values = [request.getfixturevalue(arg) for arg in func_args]
-            return fn(*fixture_values)
-
-        if func_args:
-            # We need to tell pytest that the original function requires its fixtures,
-            # otherwise indirect fixtures would not work.
-            scenario_wrapper = pytest.mark.usefixtures(*func_args)(scenario_wrapper)
-
-        example_parametrizations = collect_example_parametrizations(templated_scenario)
-        if example_parametrizations is not None:
-            # Parametrize the scenario outlines
-            scenario_wrapper = pytest.mark.parametrize(
-                "_pytest_bdd_example",
-                example_parametrizations,
-            )(scenario_wrapper)
-
-        rule_tags = set() if templated_scenario.rule is None else templated_scenario.rule.tags
-        for tag in templated_scenario.tags | feature.tags | rule_tags:
-            config = CONFIG_STACK[-1]
-            config.hook.pytest_bdd_apply_tag(tag=tag, function=scenario_wrapper)
-
-        scenario_wrapper.__doc__ = f"{feature_name}: {scenario_name}"
-
-        scenario_wrapper_template_registry[scenario_wrapper] = templated_scenario
-        return scenario_wrapper
+        pass
 
     return decorator
 

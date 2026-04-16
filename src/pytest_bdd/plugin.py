@@ -28,9 +28,7 @@ T = TypeVar("T")
 
 def pytest_addhooks(pluginmanager: PytestPluginManager) -> None:
     """Register plugin hooks."""
-    from pytest_bdd import hooks
-
-    pluginmanager.add_hookspecs(hooks)
+    pass
 
 
 @given("trace")
@@ -38,7 +36,7 @@ def pytest_addhooks(pluginmanager: PytestPluginManager) -> None:
 @then("trace")
 def _() -> None:
     """Enter pytest's pdb trace."""
-    pytest.set_trace()
+    pass
 
 
 @pytest.fixture
@@ -52,40 +50,32 @@ def _pytest_bdd_example() -> dict:
     Otherwise, pytest_bdd will add all the context variables in this fixture
     from the example definitions in the feature file.
     """
-    return {}
+    pass
 
 
 def pytest_addoption(parser: Parser) -> None:
     """Add pytest-bdd options."""
-    add_bdd_ini(parser)
-    cucumber_json.add_options(parser)
-    generation.add_options(parser)
-    gherkin_terminal_reporter.add_options(parser)
+    pass
 
 
 def add_bdd_ini(parser: Parser) -> None:
-    parser.addini("bdd_features_base_dir", "Base features directory.")
+    pass
 
 
 @pytest.hookimpl(trylast=True)
 def pytest_configure(config: Config) -> None:
     """Configure all subplugins."""
-    CONFIG_STACK.append(config)
-    cucumber_json.configure(config)
-    gherkin_terminal_reporter.configure(config)
+    pass
 
 
 def pytest_unconfigure(config: Config) -> None:
     """Unconfigure all subplugins."""
-    if CONFIG_STACK:
-        CONFIG_STACK.pop()
-    cucumber_json.unconfigure(config)
+    pass
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: Item, call: CallInfo) -> Generator[None, _Result, None]:
-    outcome = yield
-    reporting.runtest_makereport(item, call, outcome.get_result())
+    pass
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -130,7 +120,7 @@ def pytest_bdd_after_step(
 
 
 def pytest_cmdline_main(config: Config) -> int | None:
-    return generation.cmdline_main(config)
+    pass
 
 
 def pytest_bdd_apply_tag(tag: str, function: Callable[P, T]) -> Callable[P, T]:

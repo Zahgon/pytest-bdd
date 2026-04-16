@@ -14,42 +14,22 @@ MIGRATE_REGEX = re.compile(r"\s?(\w+)\s=\sscenario\((.+)\)", flags=re.MULTILINE)
 
 def migrate_tests(args: argparse.Namespace) -> None:
     """Migrate outdated tests to the most recent form."""
-    path = args.path
-    for file_path in glob.iglob(os.path.join(os.path.abspath(path), "**", "*.py"), recursive=True):
-        migrate_tests_in_file(file_path)
+    pass
 
 
 def migrate_tests_in_file(file_path: str) -> None:
     """Migrate all bdd-based tests in the given test file."""
-    try:
-        with open(file_path, "r+") as fd:
-            content = fd.read()
-            new_content = MIGRATE_REGEX.sub(r"\n@scenario(\2)\ndef \1():\n    pass\n", content)
-            if new_content != content:
-                # the regex above potentially causes the end of the file to
-                # have an extra newline
-                new_content = new_content.rstrip("\n") + "\n"
-                fd.seek(0)
-                fd.write(new_content)
-                print(f"migrated: {file_path}")
-            else:
-                print(f"skipped: {file_path}")
-    except OSError:
-        pass
+    pass
 
 
 def check_existense(file_name: str) -> str:
     """Check file or directory name for existence."""
-    if not os.path.exists(file_name):
-        raise argparse.ArgumentTypeError(f"{file_name} is an invalid file or directory name")
-    return file_name
+    pass
 
 
 def print_generated_code(args: argparse.Namespace) -> None:
     """Print generated test code for the given filenames."""
-    features, scenarios, steps = parse_feature_files(args.files)
-    code = generate_code(features, scenarios, steps)
-    print(code)
+    pass
 
 
 def main() -> None:

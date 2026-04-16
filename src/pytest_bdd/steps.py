@@ -161,27 +161,7 @@ def step(
         converters = {}
 
     def decorator(func: Callable[P, T]) -> Callable[P, T]:
-        parser = get_parser(name)
-
-        context = StepFunctionContext(
-            type=type_,
-            step_func=func,
-            parser=parser,
-            converters=converters,
-            target_fixture=target_fixture,
-        )
-
-        def step_function_marker() -> StepFunctionContext:
-            return context
-
-        step_function_context_registry[step_function_marker] = context
-
-        caller_locals = get_caller_module_locals(stacklevel=stacklevel)
-        fixture_step_name = find_unique_name(
-            f"{StepNamePrefix.step_def.value}_{type_ or '*'}_{parser.name}", seen=caller_locals.keys()
-        )
-        caller_locals[fixture_step_name] = pytest.fixture(name=fixture_step_name)(step_function_marker)
-        return func
+        pass
 
     return decorator
 

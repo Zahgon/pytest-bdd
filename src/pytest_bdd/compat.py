@@ -65,13 +65,7 @@ else:
         add_fixturename = arg not in request.fixturenames
 
         def fin() -> None:
-            request._fixturemanager._arg2fixturedefs[arg].remove(fd)
-
-            if old_fd is not None:
-                request._fixture_defs[arg] = old_fd
-
-            if add_fixturename:
-                request._pyfuncitem._fixtureinfo.names_closure.remove(arg)
+            pass
 
         request.addfinalizer(fin)
 

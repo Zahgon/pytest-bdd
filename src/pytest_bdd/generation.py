@@ -38,30 +38,12 @@ template_lookup = TemplateLookup(directories=[os.path.join(os.path.dirname(__fil
 
 def add_options(parser: Parser) -> None:
     """Add pytest-bdd options."""
-    group = parser.getgroup("bdd", "Generation")
-
-    group._addoption(
-        "--generate-missing",
-        action="store_true",
-        dest="generate_missing",
-        default=False,
-        help="Generate missing bdd test code for given feature files and exit.",
-    )
-
-    group._addoption(
-        "--feature",
-        metavar="FILE_OR_DIR",
-        action="append",
-        dest="features",
-        help="Feature file or directory to generate missing code for. Multiple allowed.",
-    )
+    pass
 
 
 def cmdline_main(config: Config) -> int | None:
     """Check config option to show missing code."""
-    if config.option.generate_missing:
-        return show_missing_code(config)
-    return None  # Make mypy happy
+    pass
 
 
 def generate_code(features: list[Feature], scenarios: list[ScenarioTemplate], steps: list[Step]) -> str:
@@ -81,64 +63,19 @@ def generate_code(features: list[Feature], scenarios: list[ScenarioTemplate], st
 
 def show_missing_code(config: Config) -> int:
     """Wrap pytest session to show missing code."""
-    from _pytest.main import wrap_session
-
-    return wrap_session(config, _show_missing_code_main)
+    pass
 
 
 def print_missing_code(scenarios: list[ScenarioTemplate], steps: list[Step]) -> None:
     """Print missing code with TerminalWriter."""
-    tw = TerminalWriter()
-    scenario = step = None
-
-    for scenario in scenarios:
-        tw.line()
-        tw.line(
-            (
-                f'Scenario "{scenario.name}" is not bound to any test in the feature "{scenario.feature.name}" '
-                f"in the file {scenario.feature.filename}:{scenario.line_number}"
-            ),
-            red=True,
-        )
-
-    if scenario:
-        tw.sep("-", red=True)
-
-    for step in steps:
-        tw.line()
-        if step.scenario is not None:
-            tw.line(
-                (
-                    f'Step {step} is not defined in the scenario "{step.scenario.name}" '
-                    f'in the feature "{step.scenario.feature.name}" in the file '
-                    f"{step.scenario.feature.filename}:{step.line_number}"
-                ),
-                red=True,
-            )
-        elif step.background is not None:
-            message = f"Background step {step} is not defined."
-            tw.line(message, red=True)
-
-    if step:
-        tw.sep("-", red=True)
-
-    tw.line("Please place the code above to the test file(s):")
-    tw.line()
-
-    features = sorted(
-        (scenario.feature for scenario in scenarios), key=lambda feature: feature.name or feature.filename
-    )
-    code = generate_code(features, scenarios, steps)
-    tw.write(code)
+    pass
 
 
 def _find_step_fixturedef(
     fixturemanager: FixtureManager, item: Node, step: Step
 ) -> Sequence[FixtureDef[object]] | None:
     """Find step fixturedef."""
-    with inject_fixturedefs_for_step(step=step, fixturemanager=fixturemanager, node=item):
-        bdd_name = get_step_fixture_name(step=step)
-        return getfixturedefs(fixturemanager, bdd_name, item)
+    pass
 
 
 def parse_feature_files(
@@ -177,36 +114,4 @@ def group_steps(steps: list[Step]) -> list[Step]:
 
 def _show_missing_code_main(config: Config, session: Session) -> None:
     """Preparing fixture duplicates for output."""
-    tw = TerminalWriter()
-    session.perform_collect()
-
-    fm = session._fixturemanager
-
-    if config.option.features is None:
-        tw.line("The --feature parameter is required.", red=True)
-        session.exitstatus = 100
-        return
-
-    features, scenarios, steps = parse_feature_files(config.option.features)
-
-    for item in session.items:
-        if not isinstance(item, Function):
-            continue
-        if (scenario := scenario_wrapper_template_registry.get(item.obj)) is not None:
-            if scenario in scenarios:
-                scenarios.remove(scenario)
-            for step in scenario.steps:
-                if _find_step_fixturedef(fm, item, step=step):  # type: ignore
-                    try:
-                        steps.remove(step)
-                    except ValueError:
-                        pass
-    for scenario in scenarios:
-        for step in scenario.steps:
-            if step.background is None:
-                steps.remove(step)
-    grouped_steps = group_steps(steps)
-    print_missing_code(scenarios, grouped_steps)
-
-    if scenarios or steps:
-        session.exitstatus = 100
+    pass

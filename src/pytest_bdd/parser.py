@@ -35,9 +35,7 @@ def render_string(input_string: str, render_context: Mapping[str, object]) -> st
     """
 
     def replacer(m: re.Match) -> str:
-        varname = m.group(1)
-        # If the context contains the variable, replace it. Otherwise, leave it unchanged.
-        return str(render_context.get(varname, f"<{varname}>"))
+        pass
 
     return PARAM_RE.sub(replacer, input_string)
 
@@ -181,14 +179,7 @@ class ScenarioTemplate:
 
     @property
     def all_background_steps(self) -> list[Step]:
-        steps = []
-        # Add background steps from the feature
-        if self.feature.background:
-            steps.extend(self.feature.background.steps)
-        if self.rule is not None and self.rule.background is not None:
-            # Add background steps from the rule
-            steps.extend(self.rule.background.steps)
-        return steps
+        pass
 
     @property
     def steps(self) -> list[Step]:
@@ -197,7 +188,7 @@ class ScenarioTemplate:
         Returns:
             list[Step]: A list of steps, including any background steps from the feature.
         """
-        return self.all_background_steps + self._steps
+        pass
 
     def render(self, context: Mapping[str, object]) -> Scenario:
         """Render the scenario with the given context.
